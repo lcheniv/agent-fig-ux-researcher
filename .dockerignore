@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# .dockerignore — Project root build context exclusions
+#
+# The docker-compose build context is the project root (..).
+# This file tells Docker which paths to EXCLUDE when sending the build context
+# to the Docker daemon. Smaller context = faster builds.
+#
+# Teaching: Docker sends the entire build context over a socket before the
+# Dockerfile even runs. Excluding large/irrelevant directories (node_modules,
+# .next, .git) makes `docker build` dramatically faster.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Version control ───────────────────────────────────────────────────────────
+.git
+.github
+.gitignore
+
+# ── Python artifacts ──────────────────────────────────────────────────────────
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.venv
+venv
+*.egg-info
+
+# ── Secrets (NEVER bake into image — use docker-compose env_file instead) ─────
+.env
+.env.*
+!.env.example         # .env.example is safe to include (no real keys)
+
+# ── Node / Next.js ────────────────────────────────────────────────────────────
+web/node_modules
+web/.next             # Built by the Dockerfile.web builder stage, not the host
+web/.turbo
+
+# ── Data (mounted as a volume — not baked into the image) ─────────────────────
+data/
+output/
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Dev tooling (not needed inside containers) ─────────────────────────────────
+.claude/
+scripts/              # launchd / systemd scripts — not relevant in Docker

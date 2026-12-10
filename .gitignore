@@ -1,0 +1,45 @@
+# Secrets — NEVER commit
+.env
+*.env.local
+.env*.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.python-version
+dist/
+*.egg-info/
+
+# Data (can be regenerated / too large)
+data/
+*.db
+*.sqlite
+*.sqlite3
+output/
+
+# Node / Next.js
+node_modules/
+.next/
+.nuxt/
+out/
+build/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / tooling
+.DS_Store
+Thumbs.db
+.vercel
+.claude/
+
+# Playwright auth state (contains live session cookies — never commit)
+tests/cwp/.auth/
+
+
+# Runtime logs
+logs/
